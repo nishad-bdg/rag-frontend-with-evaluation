@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* chart colours are an ordinal ramp (small to large chunk), validated for each surface */
+:root {
+  color-scheme: light dark;
+  --page: #f6f7f9;
+  --surface: #ffffff;
+  --line: #e2e4e9;
+  --text: #191919;
+  --muted: #5f6470;
+  --accent: #1f5fc4;
+  --chart-1: #86b6ef;
+  --chart-2: #5598e7;
+  --chart-3: #2a78d6;
+  --chart-4: #104281;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e0f12;
+    --surface: #17181c;
+    --line: #2c2e35;
+    --text: #efefef;
+    --muted: #a0a4ae;
+    --accent: #2f73d9;
+    --chart-1: #184f95;
+    --chart-2: #2a78d6;
+    --chart-3: #5598e7;
+    --chart-4: #b7d3f6;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface p-4 shadow-sm;
+  }
+  .button {
+    @apply cursor-pointer rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white disabled:cursor-default disabled:opacity-50;
+  }
+  .field {
+    @apply rounded-lg border border-line bg-surface p-2;
+  }
+  .error {
+    @apply text-sm text-red-600 dark:text-red-400;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left text-sm;
+    th,
+    td {
+      @apply border-b border-line px-2 py-1.5 align-top;
+    }
+  }
+}
